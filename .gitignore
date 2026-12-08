@@ -1,0 +1,6 @@
+.env
+__pycache__/
+SadTalker/
+*.mp4
+*.wav
+*.mp3
