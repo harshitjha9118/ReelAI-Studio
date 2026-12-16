@@ -1,0 +1,28 @@
+{
+  "name": "studio",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.mjs",
+  "scripts": {
+    "test": "node --test test.mjs",
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "sample": "bash sample.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/noto-sans-devanagari": "^5.3.2",
+    "express": "^5.3.0",
+    "googleapis": "^191.0.0",
+    "gsap": "^3.15.1",
+    "hyperframes": "^0.10.46"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

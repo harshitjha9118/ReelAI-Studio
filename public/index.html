@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ReelAI Studio</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong><i>▶</i> ReelAI <span>Studio</span></strong
+        ><a href="#library">History</a><a href="#automation">Automation</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Create a video</h1>
+      <p id="availability">Checking cloud services…</p>
+      <section>
+        <form id="editor">
+          <div class="row">
+            <h2><b>01</b> Story</h2>
+            <button type="button" id="example">Load Hindi sample</button>
+          </div>
+          <label
+            >Video topic<input
+              name="topic"
+              maxlength="160"
+              required
+              placeholder="What should your video be about?"
+          /></label>
+          <div class="grid">
+            <label
+              >Language<select name="lang">
+                <option value="hi">Hindi</option>
+                <option value="en">English</option>
+              </select></label
+            >
+            <label
+              >Voice<select name="voice">
+                <option>Female</option>
+                <option>Male</option>
+              </select></label
+            >
+            <label
+              >Style<select name="style">
+                <option>Cartoon</option>
+                <option>Educational</option>
+                <option>Storytelling</option>
+                <option>Documentary</option>
+                <option>Horror</option>
+              </select></label
+            >
+            <label
+              >Seconds (15–600)<input
+                name="seconds"
+                type="number"
+                min="15"
+                max="600"
+                value="30"
+                required
+            /></label>
+          </div>
+          <div class="row">
+            <label for="script">Narration</label
+            ><button type="button" id="draft">✧ Write with Gemini</button>
+          </div>
+          <textarea
+            name="script"
+            id="script"
+            rows="5"
+            maxlength="12000"
+            placeholder="Paste your script here or leave blank for Gemini."
+          ></textarea>
+          <small id="words"></small>
+          <h2><b>02</b> Picture & sound</h2>
+          <div class="grid">
+            <label
+              >Aspect ratio<select name="ratio">
+                <option>9:16</option>
+                <option>16:9</option>
+                <option>1:1</option>
+              </select></label
+            >
+            <label
+              >Resolution<select name="size">
+                <option value="1080">1080p</option>
+                <option value="720">720p</option>
+              </select></label
+            >
+            <label
+              >Music <output id="volume"></output
+              ><input name="music" type="range" value="22"
+            /></label>
+            <label class="check"
+              ><input name="subs" type="checkbox" checked /> Subtitles</label
+            >
+          </div>
+          <button class="primary">▶　Generate video</button>
+        </form>
+        <aside>
+          <article id="preview">
+            <div class="row">
+              <h2>Preview</h2>
+              <small id="state"></small>
+            </div>
+            <div class="screen">
+              <video controls playsinline preload="metadata"></video
+              ><span id="empty">Your render will appear here</span>
+            </div>
+            <h3 id="name"></h3>
+            <progress max="100"></progress>
+            <p id="info"></p>
+            <a id="download" class="primary" hidden>↓　Download MP4</a>
+            <button id="retry" hidden>Retry render</button>
+            <details>
+              <summary>Render log</summary>
+              <pre></pre>
+            </details>
+          </article>
+        </aside>
+      </section>
+      <article id="library">
+        <h2>Video history</h2>
+        <div id="jobs"></div>
+      </article>
+      <article id="automation">
+        <h2>Automation</h2>
+        <p id="plan">Generation schedule off</p>
+        <div class="controls">
+          <select id="repeat" aria-label="Generation schedule">
+            <option value="0">Off</option>
+            <option value="24">Daily</option>
+            <option value="168">Weekly</option></select
+          ><button id="save">Save generation schedule</button>
+        </div>
+        <p>
+          Uses the current editor settings. Scheduled renders stay in your
+          library.
+        </p>
+        <hr />
+        <div class="row">
+          <h3>YouTube</h3>
+          <button id="connect">Connect YouTube</button>
+        </div>
+        <p id="metadata"></p>
+        <p id="uploadState"></p>
+        <label
+          >Upload time (local, optional)<input id="when" type="datetime-local"
+        /></label>
+        <label class="check"
+          ><input type="checkbox" id="enable" /> Allow one private upload of the
+          selected video</label
+        >
+        <div class="controls">
+          <button id="upload" disabled>Upload privately</button
+          ><button hidden id="cancel">Cancel scheduled upload</button>
+        </div>
+      </article>
+    </main>
+    <div id="toast" role="alert" hidden></div>
+  </body>
+</html>

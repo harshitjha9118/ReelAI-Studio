@@ -1,0 +1,10 @@
+{
+ "name":"ReelAI Studio",
+ "build":{"dockerfile":"../Dockerfile","context":".."},
+ "remoteUser":"node",
+ "forwardPorts":[3000],
+ "portsAttributes":{"3000":{"label":"ReelAI Studio","onAutoForward":"notify"}},
+ "containerEnv":{"PRIVATE_PREVIEW":"1"},
+ "postCreateCommand":"npm ci",
+ "postStartCommand":"nohup npm start >/tmp/reelai.log 2>&1 </dev/null &"
+}

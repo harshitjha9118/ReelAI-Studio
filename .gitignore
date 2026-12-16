@@ -1,6 +1,11 @@
-.env
+node_modules/
+data/
+.agents/
+.env*
+!.env.example
+.venv/
 __pycache__/
-SadTalker/
 *.mp4
 *.wav
 *.mp3
+SadTalker/

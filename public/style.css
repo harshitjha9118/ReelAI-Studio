@@ -1,0 +1,293 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 0 0, #211939, transparent 38rem), #0c0c12;
+  color: #f6f5ff;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+}
+main,
+nav {
+  width: min(1080px, 92%);
+  margin: auto;
+}
+header {
+  background: #101018db;
+  border-bottom: 1px solid #2b2937;
+}
+nav,
+.row,
+.controls,
+strong,
+.check {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+nav {
+  height: 76px;
+}
+strong {
+  font-size: 21px;
+  letter-spacing: -0.8px;
+  gap: 5px;
+  margin-right: auto;
+}
+strong span,
+b,
+output {
+  color: #bca3ff;
+}
+i {
+  font: 17px/36px system-ui;
+  text-align: center;
+  background: linear-gradient(130deg, #c79aff, #6945ee);
+  height: 36px;
+  width: 36px;
+  border-radius: 11px;
+  margin-right: 6px;
+}
+a {
+  color: #d3cfe1;
+  text-decoration: none;
+}
+h1 {
+  font-size: clamp(30px, 5vw, 42px);
+  letter-spacing: -1.7px;
+  margin: 34px 0 0;
+}
+p,
+small,
+summary {
+  color: #aaa8bf;
+}
+p {
+  margin: 6px 0 22px;
+}
+section {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 22px;
+}
+form,
+article {
+  padding: clamp(16px, 3vw, 27px);
+  border-radius: 22px;
+  border: 1px solid #302f3e;
+  background: #171721;
+  min-width: 0;
+}
+aside {
+  min-width: 0;
+}
+aside article {
+  position: sticky;
+  top: 10px;
+}
+h2,
+h3 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: -0.4px;
+}
+b {
+  font: 600 13px monospace;
+  padding: 6px;
+  background: #302549;
+  border-radius: 7px;
+  margin-right: 6px;
+}
+form h2:nth-of-type(2),
+hr {
+  border: 0;
+  border-top: 1px solid #343242;
+  padding-top: 22px;
+  margin-top: 22px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 15px;
+}
+label {
+  display: block;
+  color: #e2deef;
+  font-size: 14px;
+  margin-top: 18px;
+}
+input,
+textarea,
+select,
+button,
+.primary {
+  border: 1px solid #39384a;
+  border-radius: 11px;
+  color: inherit;
+  background: #101019;
+  font: inherit;
+  min-width: 0;
+  padding: 12px;
+  width: 100%;
+  margin-top: 7px;
+  accent-color: #a481ff;
+  color-scheme: dark;
+}
+textarea {
+  resize: vertical;
+  line-height: 1.65;
+}
+.check {
+  display: flex;
+  gap: 8px;
+}
+.check input {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+}
+button,
+.primary,
+summary {
+  cursor: pointer;
+}
+button {
+  width: auto;
+  background: #282438;
+  color: #d1bfff;
+  font-weight: 600;
+}
+button:hover,
+a:hover {
+  filter: brightness(1.2);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.primary {
+  display: block;
+  text-align: center;
+  font-weight: 700;
+  background: linear-gradient(115deg, #9963fc, #6547ef);
+  color: white;
+  margin-top: 20px;
+  font-size: 16px;
+  padding: 15px;
+}
+.row {
+  justify-content: space-between;
+}
+#draft {
+  padding: 7px 11px;
+  font-size: 13px;
+  margin-top: 17px;
+}
+.screen {
+  display: grid;
+  place-items: center;
+  background: #09090e;
+  margin: 20px 0;
+  border-radius: 14px;
+  overflow: hidden;
+  min-height: 190px;
+}
+video {
+  width: 100%;
+  max-height: 470px;
+  display: block;
+}
+#state {
+  color: #6de8be;
+}
+progress {
+  width: 100%;
+  accent-color: #9d73ff;
+}
+details {
+  margin-top: 16px;
+}
+pre {
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 160px;
+  font-size: 12px;
+}
+article {
+  margin: 0 0 22px;
+}
+#jobs button {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  width: 100%;
+  background: #101019;
+  color: white;
+}
+#jobs small {
+  white-space: nowrap;
+}
+.controls {
+  flex-wrap: wrap;
+}
+.controls > * {
+  flex: 1 1 180px;
+}
+#toast {
+  position: fixed;
+  bottom: 20px;
+  left: 5%;
+  width: 90%;
+  padding: 15px;
+  background: #462345;
+  border: 1px solid #fb9ec7;
+  border-radius: 12px;
+}
+body {
+  overflow-wrap: anywhere;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  section {
+    display: block;
+  }
+  form {
+    margin-bottom: 18px;
+  }
+  nav {
+    font-size: 13px;
+    gap: 10px;
+    height: 62px;
+  }
+  strong {
+    font-size: 17px;
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  i {
+    width: 28px;
+    height: 28px;
+    line-height: 28px;
+  }
+  video {
+    max-height: 62vh;
+  }
+  .row {
+    gap: 5px;
+  }
+  .grid {
+    gap: 0 10px;
+  }
+  strong span {
+    display: none;
+  }
+}
